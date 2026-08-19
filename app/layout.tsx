@@ -6,7 +6,7 @@ import { Navigation } from '@/components/navigation/Navigation';
 import { AppProviders } from '@/components/providers/AppProviders';
 import { Footer } from '@/components/ui/Footer';
 import { PageTransition } from '@/components/ui/PageTransition';
-import { profile } from '@/lib/content/site';
+import { profile, SITE_URL } from '@/lib/content/site';
 import { DEFAULT_THEME, THEMES, THEME_BOOTSTRAP_SCRIPT } from '@/lib/theme/themes';
 
 // One font per theme personality, all served locally by next/font.
@@ -28,7 +28,6 @@ const cormorant = Cormorant_Garamond({
   display: 'swap',
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://sakshisonwane.vercel.app';
 const DESCRIPTION =
   'Sakshi Sonwane designs interfaces in Figma and builds them with React, Express and MongoDB. Selected design and MERN work, from Indore.';
 

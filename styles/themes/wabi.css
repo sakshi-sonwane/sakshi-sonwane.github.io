@@ -1,0 +1,118 @@
+/* Wabi-Sabi — paper and clay, ink lines, uneven spacing, no gloss anywhere. */
+[data-theme='wabi'] {
+  color-scheme: light;
+
+  --bg: #efe9df;
+  --bg-2: #e7dfd2;
+  --surface: rgba(247, 243, 236, 0.82);
+  --surface-2: rgba(232, 224, 212, 0.9);
+  --surface-strong: #f7f3ec;
+  --card-bg: linear-gradient(174deg, rgba(248, 244, 237, 0.92), rgba(236, 229, 218, 0.88));
+  --nav-bg: rgba(239, 233, 223, 0.86);
+
+  /* #2b2622 on #efe9df = 12.4:1 — #5c534a on #efe9df = 5.9:1 */
+  --text: #2b2622;
+  --text-muted: #5c534a;
+  --text-faint: #7b7166;
+  --on-accent: #f7f3ec;
+
+  --accent: #6b5642;
+  --accent-2: #5d6b4c;
+  --accent-3: #a2543c;
+  /* #f7f3ec on #6b5642 = 6.4:1 */
+  --accent-strong: #6b5642;
+
+  --border: rgba(43, 38, 34, 0.16);
+  --border-strong: rgba(43, 38, 34, 0.42);
+  --ring: #a2543c;
+
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-pill: 999px;
+  --card-skew: -0.25deg;
+
+  /* Depth comes from ink weight, not shadow. */
+  --shadow-1: 0 1px 0 rgba(43, 38, 34, 0.06);
+  --shadow-2: 0 2px 0 rgba(43, 38, 34, 0.08);
+  --inner-line: inset 0 0 0 1px rgba(43, 38, 34, 0.05);
+  --glow: none;
+  --blur: 0px;
+
+  --font-display: var(--font-serif-stack);
+  --font-body: var(--font-sans-stack);
+  --font-mono: var(--font-mono-stack);
+  --display-weight: 400;
+  --display-transform: none;
+  --display-tracking: -0.015em;
+  --display-leading: 1.12;
+
+  /* Paper grain, generated rather than shipped as an image. */
+  --texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)' opacity='0.34'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #f0eae0, #e9e1d5);
+  --texture-size: 240px 240px, 100% 100%;
+
+  /* Linen weave, very faint. */
+  --overlay: repeating-linear-gradient(
+      90deg,
+      rgba(43, 38, 34, 0.035) 0px,
+      rgba(43, 38, 34, 0.035) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(43, 38, 34, 0.03) 0px,
+      rgba(43, 38, 34, 0.03) 1px,
+      transparent 1px,
+      transparent 5px
+    );
+  --overlay-opacity: 0.7;
+}
+
+/* Intentional asymmetry: nothing sits on a perfect line.
+ * Cards use margins rather than transforms — Framer Motion owns the transform
+ * on those elements for hover and layout animation, and would drop a tilt. */
+[data-theme='wabi'] .work__item:nth-child(3n + 1) .card {
+  margin-top: 0.9rem;
+}
+[data-theme='wabi'] .work__item:nth-child(3n + 2) .card {
+  margin-bottom: 0.9rem;
+}
+[data-theme='wabi'] .work__item:nth-child(3n + 3) .card {
+  margin-top: 1.6rem;
+}
+
+/* Static panels are safe to rotate. */
+[data-theme='wabi'] .panel:nth-child(3n + 1) {
+  transform: rotate(-0.3deg);
+}
+[data-theme='wabi'] .panel:nth-child(3n + 2) {
+  transform: rotate(0.25deg);
+}
+[data-theme='wabi'] .panel:nth-child(3n + 3) {
+  transform: rotate(-0.15deg);
+}
+
+[data-theme='wabi'] .section-header {
+  padding-left: clamp(0px, 3vw, 46px);
+}
+
+[data-theme='wabi'] .card,
+[data-theme='wabi'] .panel {
+  border-color: var(--border-strong);
+}
+
+/* Hand-drawn feel on the rule under section headings. */
+[data-theme='wabi'] .rule {
+  height: 2px;
+  background: none;
+  border-bottom: 1.5px solid var(--border-strong);
+  border-radius: 60% 40% 55% 45% / 100% 100% 100% 100%;
+}
+
+[data-theme='wabi'] .eyebrow {
+  font-style: italic;
+  letter-spacing: 0.06em;
+  text-transform: none;
+}

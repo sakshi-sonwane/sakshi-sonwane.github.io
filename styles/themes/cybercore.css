@@ -1,0 +1,113 @@
+/* Cybercore — dark terminal surfaces, neon accents, scanlines, sharp corners. */
+[data-theme='cybercore'] {
+  color-scheme: dark;
+
+  --bg: #05060a;
+  --bg-2: #080b12;
+  --surface: rgba(13, 18, 28, 0.86);
+  --surface-2: rgba(20, 27, 41, 0.92);
+  --surface-strong: #0b0f18;
+  --card-bg: linear-gradient(160deg, rgba(15, 21, 33, 0.94), rgba(8, 11, 18, 0.94));
+  --nav-bg: rgba(5, 6, 10, 0.78);
+
+  /* #e8f0ff on #05060a = 17.4:1 — #93a9cf on #05060a = 7.6:1 */
+  --text: #e8f0ff;
+  --text-muted: #93a9cf;
+  --text-faint: #6a7d9e;
+  --on-accent: #04060b;
+
+  --accent: #35d0ff;
+  --accent-2: #ff3ea5;
+  --accent-3: #b6ff3d;
+  --accent-strong: #35d0ff;
+
+  --border: rgba(53, 208, 255, 0.22);
+  --border-strong: rgba(53, 208, 255, 0.5);
+  --ring: #b6ff3d;
+
+  --radius-sm: 0px;
+  --radius-md: 2px;
+  --radius-lg: 3px;
+  --radius-pill: 2px;
+  --card-skew: 0deg;
+
+  --shadow-1: 0 0 0 1px rgba(53, 208, 255, 0.14);
+  --shadow-2: 0 18px 50px -24px rgba(53, 208, 255, 0.55), 0 0 0 1px rgba(53, 208, 255, 0.28);
+  --inner-line: inset 0 1px 0 rgba(53, 208, 255, 0.16);
+  --glow: 0 0 22px rgba(53, 208, 255, 0.45);
+  --blur: 8px;
+
+  --font-display: var(--font-mono-stack);
+  --font-body: var(--font-sans-stack);
+  --font-mono: var(--font-mono-stack);
+  --display-weight: 600;
+  --display-transform: uppercase;
+  --display-tracking: -0.01em;
+  --display-leading: 1.02;
+
+  /* Faint terminal grid behind everything. */
+  --texture: linear-gradient(rgba(53, 208, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(53, 208, 255, 0.055) 1px, transparent 1px);
+  --texture-size: 46px 46px, 46px 46px;
+
+  /* Scanlines over the whole page. */
+  --overlay: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.055) 0px,
+    rgba(255, 255, 255, 0.055) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  --overlay-opacity: 1;
+}
+
+[data-theme='cybercore'] .display-accent {
+  text-shadow: 0 0 18px rgba(53, 208, 255, 0.4);
+}
+
+/* Glitch pass on the hero headline: two offset colour copies, no loop. */
+[data-theme='cybercore'] .glitch::before,
+[data-theme='cybercore'] .glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+[data-theme='cybercore'] .glitch::before {
+  color: var(--accent-2);
+  transform: translate(-2px, 1px);
+  clip-path: polygon(0 8%, 100% 8%, 100% 42%, 0 42%);
+  opacity: 0.75;
+  mix-blend-mode: screen;
+}
+
+[data-theme='cybercore'] .glitch::after {
+  color: var(--accent);
+  transform: translate(2px, -1px);
+  clip-path: polygon(0 58%, 100% 58%, 100% 92%, 0 92%);
+  opacity: 0.7;
+  mix-blend-mode: screen;
+}
+
+[data-theme='cybercore'] .card::after {
+  /* Cut corner instead of a rounded one. */
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 18px;
+  height: 18px;
+  background: var(--bg);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  border-left: 1px solid var(--border);
+  border-top: 1px solid var(--border);
+}
+
+[data-theme='cybercore'] .eyebrow,
+[data-theme='cybercore'] .tag,
+[data-theme='cybercore'] .level {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}

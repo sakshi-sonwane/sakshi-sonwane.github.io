@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "skills": {
+    "aistro": {
+      "source": "arcblock/aistro-skills",
+      "sourceType": "github",
+      "skillPath": "skills/aistro/SKILL.md",
+      "computedHash": "a63ee4b96b3084853cb18fc08700c3c7acfcc46e775acf6f629b50580222f29d"
+    },
+    "vedic-astrology": {
+      "source": "eamanc-lab/fortune-telling-skills",
+      "sourceType": "github",
+      "skillPath": "vedic-astrology/SKILL.md",
+      "computedHash": "ddde6ac66233fe75fdaddc841ef5603731d979b222d522ab35522890618dcb8a"
+    }
+  }
+}

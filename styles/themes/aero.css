@@ -1,0 +1,85 @@
+/* Neo Frutiger Aero — sky and water gradients, translucent glossy surfaces, round shapes. */
+[data-theme='aero'] {
+  color-scheme: light;
+
+  --bg: #e6f6ff;
+  --bg-2: #f2eeff;
+  --surface: rgba(255, 255, 255, 0.62);
+  --surface-2: rgba(255, 255, 255, 0.78);
+  --surface-strong: #ffffff;
+  --card-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.82), rgba(233, 247, 255, 0.6));
+  --nav-bg: rgba(255, 255, 255, 0.6);
+
+  /* #10333d on #e6f6ff = 11.6:1 — #3a5c68 on #e6f6ff = 5.4:1 */
+  --text: #10333d;
+  --text-muted: #3a5c68;
+  --text-faint: #5c7d88;
+  --on-accent: #ffffff;
+
+  --accent: #0aa6c2;
+  --accent-2: #6c5cf6;
+  --accent-3: #3aa0ff;
+  /* White on #06788f = 5.1:1, so buttons and links stay AA. */
+  --accent-strong: #06788f;
+
+  --border: rgba(10, 116, 143, 0.18);
+  --border-strong: rgba(10, 116, 143, 0.4);
+  --ring: #6c5cf6;
+
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+  --card-skew: 0deg;
+
+  --shadow-1: 0 10px 30px -18px rgba(9, 70, 90, 0.45);
+  --shadow-2: 0 26px 60px -28px rgba(9, 70, 90, 0.5);
+  --inner-line: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --glow: 0 0 26px rgba(58, 160, 255, 0.35);
+  --blur: 14px;
+
+  --font-display: var(--font-display-stack);
+  --font-body: var(--font-sans-stack);
+  --font-mono: var(--font-mono-stack);
+  --display-weight: 600;
+  --display-transform: none;
+  --display-tracking: -0.03em;
+  --display-leading: 1.04;
+
+  /* Aurora blooms and a water-caustic wash. */
+  --texture: radial-gradient(closest-side at 12% 18%, rgba(108, 92, 246, 0.28), transparent),
+    radial-gradient(closest-side at 82% 12%, rgba(10, 166, 194, 0.3), transparent),
+    radial-gradient(closest-side at 68% 78%, rgba(58, 160, 255, 0.26), transparent),
+    linear-gradient(180deg, #e6f6ff 0%, #eef1ff 52%, #e8fbff 100%);
+  --texture-size: 55% 55%, 48% 48%, 60% 60%, 100% 100%;
+
+  --overlay: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.7), transparent 55%);
+  --overlay-opacity: 0.8;
+}
+
+[data-theme='aero'] .card,
+[data-theme='aero'] .panel {
+  backdrop-filter: blur(var(--blur)) saturate(150%);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(150%);
+}
+
+/* Glossy top highlight, the defining move of the era. */
+[data-theme='aero'] .card::before,
+[data-theme='aero'] .panel::before {
+  content: '';
+  position: absolute;
+  inset: 1px 1px auto 1px;
+  height: 42%;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+
+[data-theme='aero'] .btn-primary {
+  background: linear-gradient(180deg, #12b6d4, var(--accent-strong));
+}
+
+[data-theme='aero'] .eyebrow {
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}

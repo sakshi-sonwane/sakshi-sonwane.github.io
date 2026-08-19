@@ -1,0 +1,29 @@
+/*
+ * Token contract
+ * --------------
+ * Every component reads these and never hard-codes a colour, radius or font.
+ * A theme file is only allowed to redefine values in this list, which is what
+ * keeps four aesthetics on one component tree.
+ *
+ *   Surfaces   --bg --bg-2 --surface --surface-2 --surface-strong --card-bg --nav-bg
+ *   Text       --text --text-muted --text-faint --on-accent
+ *   Accents    --accent --accent-2 --accent-3 --accent-strong
+ *   Lines      --border --border-strong --ring
+ *   Shape      --radius-sm --radius-md --radius-lg --radius-pill --card-skew
+ *   Depth      --shadow-1 --shadow-2 --inner-line --blur
+ *   Type       --font-display --font-body --font-mono --display-weight
+ *              --display-transform --display-tracking --display-leading
+ *   Texture    --texture --texture-size --overlay --overlay-opacity --glow
+ *
+ * Contrast: --text on --bg, --text-muted on --bg, and --on-accent on
+ * --accent-strong each clear WCAG AA (4.5:1) in all four themes. Large display
+ * text on --accent clears 3:1.
+ */
+
+@import './themes/cybercore.css';
+@import './themes/aero.css';
+@import './themes/wabi.css';
+@import './themes/glass.css';
+@import './base.css';
+@import './components.css';
+@import './sections.css';

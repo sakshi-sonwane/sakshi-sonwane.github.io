@@ -1,0 +1,88 @@
+/* Glassmorphism — frosted panels, layered translucency, light picked up as an inner border. */
+[data-theme='glass'] {
+  color-scheme: dark;
+
+  --bg: #140e33;
+  --bg-2: #0b1a3a;
+  --surface: rgba(255, 255, 255, 0.08);
+  --surface-2: rgba(255, 255, 255, 0.13);
+  --surface-strong: rgba(255, 255, 255, 0.18);
+  --card-bg: linear-gradient(150deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05));
+  --nav-bg: rgba(20, 14, 51, 0.42);
+
+  /* #f4f1ff on #140e33 = 14.9:1 — #c6c0e8 on #140e33 = 9.1:1 */
+  --text: #f4f1ff;
+  --text-muted: #c6c0e8;
+  --text-faint: #9c95c8;
+  --on-accent: #12102b;
+
+  --accent: #8ab4ff;
+  --accent-2: #ff9ecb;
+  --accent-3: #7ef0d2;
+  --accent-strong: #8ab4ff;
+
+  --border: rgba(255, 255, 255, 0.18);
+  --border-strong: rgba(255, 255, 255, 0.34);
+  --ring: #7ef0d2;
+
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 30px;
+  --radius-pill: 999px;
+  --card-skew: 0deg;
+
+  /* Depth by layering, so shadows stay soft and wide. */
+  --shadow-1: 0 8px 32px -20px rgba(6, 4, 24, 0.9);
+  --shadow-2: 0 30px 80px -40px rgba(6, 4, 24, 0.95);
+  --inner-line: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  --glow: 0 0 30px rgba(138, 180, 255, 0.28);
+  --blur: 20px;
+
+  --font-display: var(--font-display-stack);
+  --font-body: var(--font-sans-stack);
+  --font-mono: var(--font-mono-stack);
+  --display-weight: 500;
+  --display-transform: none;
+  --display-tracking: -0.03em;
+  --display-leading: 1.06;
+
+  /* Colour fields that the blur has something to refract. */
+  --texture: radial-gradient(closest-side at 18% 22%, rgba(138, 180, 255, 0.55), transparent),
+    radial-gradient(closest-side at 78% 18%, rgba(255, 158, 203, 0.45), transparent),
+    radial-gradient(closest-side at 62% 82%, rgba(126, 240, 210, 0.38), transparent),
+    linear-gradient(160deg, #140e33 0%, #0b1a3a 60%, #1a1040 100%);
+  --texture-size: 60% 60%, 52% 52%, 58% 58%, 100% 100%;
+
+  --overlay: linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 40%);
+  --overlay-opacity: 1;
+}
+
+[data-theme='glass'] .card,
+[data-theme='glass'] .panel,
+[data-theme='glass'] .nav-shell,
+[data-theme='glass'] .switcher {
+  backdrop-filter: blur(var(--blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(160%);
+}
+
+/* Light refraction along the top edge of every panel. */
+[data-theme='glass'] .card::before,
+[data-theme='glass'] .panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    130deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0) 38%,
+    rgba(255, 255, 255, 0) 62%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+  pointer-events: none;
+}
+
+[data-theme='glass'] .eyebrow {
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
